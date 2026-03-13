@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARBITER · PCN PARTS</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f5f7;--s1:#ffffff;--s2:#f8f9fa;--s3:#eef0f3;
+  --rule:#e2e5ea;--rule2:#d0d5dd;--muted:#c0c7d2;--dim:#8a95a3;
+  --mid:#6b7685;--smoke:#4a5568;--light:#2d3748;--pale:#1a202c;--white:#0d1117;
+  --green:#16a34a;--gd:rgba(22,163,74,.07);--gb:rgba(22,163,74,.25);
+  --amber:#b45309;--ad:rgba(180,83,9,.06);--ab:rgba(180,83,9,.22);
+  --red:#dc2626;--rd:rgba(220,38,38,.06);--rb:rgba(220,38,38,.22);
+  --blue:#2563eb;
+  --mono:'JetBrains Mono',monospace;
+  --ui:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+}
+html,body{height:100%;background:var(--bg);color:var(--white);font-family:var(--ui);font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased}
+
+/* SHELL */
+.shell{display:grid;grid-template-rows:48px 1fr;height:100vh;overflow:hidden}
+
+/* TOPBAR */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:var(--s1);border-bottom:1px solid var(--rule);flex-shrink:0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.top-left{display:flex;align-items:center;gap:0}
+.brand{display:flex;flex-direction:column;line-height:1}
+.brand-co{font-family:var(--ui);font-size:8.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--mid)}
+.brand-name{font-family:var(--ui);font-size:19px;font-weight:700;letter-spacing:-.025em;color:var(--white);line-height:1.1}
+.sep{width:1px;height:28px;background:var(--rule2);margin:0 14px}
+.pcn-tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:3px 8px;border:1px solid var(--rule2);border-radius:3px}
+.top-right{display:flex;align-items:center;gap:12px}
+.live{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:8.5px;color:#16a34a}
+.live-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+.ep{font-family:var(--mono);font-size:8.5px;color:var(--muted)}
+.agi-mark{display:flex;align-items:center;gap:10px}
+.agi-logo{
+  font-family:var(--ui);font-size:14px;font-weight:800;
+  letter-spacing:-.04em;color:#fff;
+  background:#0d1117;border-radius:5px;
+  padding:3px 7px;line-height:1.3;
+  flex-shrink:0;
+}
+.agi-text{display:flex;flex-direction:column;line-height:1}
+.agi-name{font-family:var(--ui);font-size:11px;font-weight:600;color:var(--smoke);letter-spacing:-.01em}
+.agi-sub{font-family:var(--mono);font-size:8px;color:var(--green);letter-spacing:.04em;margin-top:1px}
+
+/* COLUMNS */
+.cols{display:grid;grid-template-columns:320px 1fr;height:100%;overflow:hidden}
+
+/* LEFT BOM */
+.bom{background:var(--s1);border-right:1px solid var(--rule);display:flex;flex-direction:column;overflow:hidden;box-shadow:1px 0 0 var(--rule)}
+.bom-head{padding:12px 14px 10px;border-bottom:1px solid var(--rule);flex-shrink:0}
+.bom-mission{font-size:12.5px;font-weight:600;color:var(--white);margin-bottom:1px}
+.bom-sub{font-family:var(--mono);font-size:8.5px;color:var(--dim);letter-spacing:.04em;margin-bottom:7px}
+.bom-chips{display:flex;gap:5px}
+.bchip{font-family:var(--mono);font-size:8.5px;padding:2px 7px;border-radius:3px}
+.bchip-p{background:var(--s3);color:var(--dim)}
+.bchip-d{background:var(--gd);color:var(--green);border:1px solid var(--gb)}
+.bom-list{flex:1;overflow-y:auto}
+.bom-list::-webkit-scrollbar{width:0}
+.brow{padding:8px 14px;border-bottom:1px solid var(--rule);cursor:pointer;transition:background .1s;border-left:2px solid transparent}
+.brow:hover{background:var(--s2)}
+.brow.sel{background:rgba(37,99,235,.04);border-left-color:var(--green)}
+.brow-r1{display:flex;align-items:center;gap:5px;margin-bottom:2px}
+.b-lvl{font-family:var(--mono);font-size:7.5px;color:var(--muted);padding:1px 3px;border:1px solid var(--muted);border-radius:2px;flex-shrink:0}
+.b-desc{font-size:12.5px;font-weight:500;color:var(--smoke);flex:1;line-height:1.3}
+.brow.sel .b-desc{color:var(--pale)}
+.brow-r2{display:flex;align-items:center;gap:5px;margin-bottom:0}
+.b-pn{font-family:var(--mono);font-size:8.5px;color:var(--blue)}
+.b-sup{font-size:10.5px;color:var(--smoke)}
+.b-type{font-family:var(--mono);font-size:7.5px;color:var(--dim);padding:1px 3px;border:1px solid var(--muted);border-radius:2px}
+
+.brow-distilled{margin-top:6px;padding-top:6px;border-top:1px solid var(--rule);display:flex;align-items:baseline;gap:8px}
+.brow-dist-score{font-family:var(--mono);font-size:13px;font-weight:500;line-height:1}
+.brow-dist-div{font-size:9px;color:var(--mid)}
+
+/* RIGHT WORK */
+.work{display:flex;flex-direction:column;overflow:hidden;min-height:0}
+
+/* Part header */
+.phead{flex-shrink:0;padding:12px 18px 10px;border-bottom:1px solid var(--rule);background:var(--s1);max-height:200px;overflow-y:auto;box-shadow:0 1px 0 var(--rule)}
+.phead::-webkit-scrollbar{width:0}
+.ph-idle{display:flex;align-items:center;height:44px}
+.ph-idle-msg{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.ph-pn{font-family:var(--mono);font-size:9px;color:var(--blue);margin-bottom:2px}
+.ph-name{font-size:15px;font-weight:700;letter-spacing:-.015em;color:var(--white);margin-bottom:4px}
+.ph-meta{display:flex;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+.phm{font-size:10.5px;color:var(--dim)}
+.phm b{color:var(--smoke);font-weight:500}
+.doc-wrap{background:var(--s2);border:1px solid var(--rule);border-radius:5px;padding:8px 12px}
+.doc-lbl{font-family:var(--mono);font-size:7.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.doc-txt{font-size:11.5px;color:var(--light);line-height:1.7}
+
+/* CONFIG DRAWER */
+.config-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 18px;height:34px;
+  background:var(--s1);border-bottom:1px solid var(--rule);
+  flex-shrink:0;cursor:pointer;user-select:none;
+}
+.config-bar:hover{background:var(--s2)}
+.config-bar-left{display:flex;align-items:center;gap:10px}
+.config-lbl{font-family:var(--mono);font-size:7.5px;letter-spacing:.16em;color:var(--mid);text-transform:uppercase}
+.config-bar-right{font-family:var(--mono);font-size:9px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.config-chevron{font-size:8px;transition:transform .25s ease}
+.config-chevron.open{transform:rotate(180deg)}
+.config-drawer{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-bottom:1px solid var(--rule);
+  flex-shrink:0;
+  overflow:hidden;
+  max-height:0;
+  transition:max-height .3s ease;
+}
+.config-drawer.open{max-height:280px}
+.config-col{padding:10px 18px;border-right:1px solid var(--rule);background:var(--s1);overflow-y:auto;display:flex;flex-direction:column}
+.config-col:last-child{border-right:none}
+.config-lbl-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:0;flex-shrink:0}
+.config-body{margin-top:8px;flex:1}
+
+.cand{display:flex;align-items:flex-start;gap:6px;padding:6px 8px;border:1px solid var(--rule);border-radius:4px;background:var(--s2);margin-bottom:3px;transition:border-color .1s}
+.cand-i{font-family:var(--mono);font-size:8.5px;color:var(--muted);flex-shrink:0;padding-top:1px;width:10px}
+.cand-body{flex:1;min-width:0}
+.cand-txt{font-size:11.5px;color:var(--white);outline:none;line-height:1.5;word-break:break-word;min-height:15px}
+.cand-txt:empty::before{content:'Describe hypothesis...';color:var(--muted)}
+.cand-x{flex-shrink:0;border:none;background:none;color:var(--muted);font-size:13px;cursor:pointer;opacity:0;transition:opacity .1s;line-height:1;padding:0}
+.cand:hover .cand-x{opacity:1}
+.cand-x:hover{color:var(--red)}
+
+.prow{display:flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:var(--s2);margin-bottom:3px;transition:border-color .1s}
+.pchk{width:12px;height:12px;border-radius:2px;border:1.5px solid var(--dim);background:none;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .1s}
+.pchk.on{background:var(--blue);border-color:var(--blue)}
+.pchk.on::after{content:'✓';font-size:7.5px;color:#fff}
+.pdot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.ptxt{flex:1;font-size:11px;color:var(--light);outline:none;word-break:break-word;min-height:14px;line-height:1.4}
+.ptxt:empty::before{content:'Describe perspective...';color:var(--muted)}
+.px{border:none;background:none;color:var(--muted);font-size:11px;cursor:pointer;opacity:0;width:13px;height:13px;display:flex;align-items:center;justify-content:center;border-radius:2px;transition:opacity .1s;flex-shrink:0;padding:0}
+.prow:hover .px{opacity:1}
+.px:hover{color:var(--red)}
+.add-row{display:flex;align-items:center;gap:5px;margin-top:3px;padding:4px 0;cursor:pointer}
+.add-row span{font-size:10.5px;color:var(--dim);transition:color .1s}
+.add-row:hover span{color:var(--smoke)}
+.add-icon{width:14px;height:14px;border:1px dashed var(--muted);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--dim);flex-shrink:0;transition:all .1s}
+.add-row:hover .add-icon{border-color:var(--smoke);color:var(--smoke)}
+
+/* ══════════════════════════
+   DIVERGENCE MATRIX
+══════════════════════════ */
+.matrix-wrap{
+  flex:1;overflow-y:auto;padding:16px 18px;background:var(--bg);min-height:0;
+  display:flex;flex-direction:column;gap:0;
+}
+.matrix-wrap::-webkit-scrollbar{width:2px}
+.matrix-wrap::-webkit-scrollbar-thumb{background:var(--s3)}
+
+.matrix-empty{display:flex;align-items:center;justify-content:center;height:100%}
+.matrix-empty-msg{font-family:var(--mono);font-size:10px;color:var(--muted);text-align:center;line-height:2.8;letter-spacing:.04em;color:#aab}
+
+/* The grid: rows = perspectives, cols = candidates */
+.matrix{
+  width:100%;
+  border-collapse:collapse;
+  animation:fadeup .25s ease both;
+}
+@keyframes fadeup{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* Column headers = candidate archetypes */
+.matrix-thead th{
+  padding:0 0 10px 0;
+  text-align:left;
+  vertical-align:bottom;
+}
+.matrix-thead th:first-child{width:200px;min-width:160px}
+.cand-header{
+  display:flex;flex-direction:column;gap:3px;
+  padding:8px 10px;
+  background:var(--s1);
+  border:1px solid var(--rule);
+  border-radius:5px 5px 0 0;
+  border-bottom:none;
+  margin-right:4px;
+  min-height:52px;
+  justify-content:flex-end;
+  box-shadow:0 -1px 0 var(--rule);
+}
+.cand-header-num{font-family:var(--mono);font-size:8px;color:var(--dim)}
+.cand-header-txt{font-size:10.5px;color:var(--pale);line-height:1.3;font-weight:500}
+
+/* Row = one perspective */
+.matrix tr.prow-data{border-bottom:1px solid var(--rule)}
+.matrix tr.prow-data:last-child{border-bottom:none}
+
+/* Perspective label cell */
+.p-label-cell{
+  padding:10px 12px 10px 0;
+  vertical-align:middle;
+  width:200px;min-width:160px;
+}
+.p-label-inner{display:flex;align-items:center;gap:7px}
+.p-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.p-name{font-size:11px;color:var(--smoke);line-height:1.35}
+
+/* Score cell */
+.score-cell{
+  padding:4px 2px;
+  vertical-align:middle;
+}
+.score-cell:last-child{padding-right:0}
+
+.score-block{
+  margin-right:4px;
+  padding:10px 8px;
+  border-radius:4px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  border:1px solid transparent;
+  transition:all .4s ease;
+  cursor:default;
+  position:relative;
+  min-width:70px;
+}
+.score-block:hover .score-tooltip{opacity:1;pointer-events:auto}
+.score-val{
+  font-family:var(--mono);font-size:17px;font-weight:400;
+  line-height:1;letter-spacing:-.02em;
+  transition:color .4s;
+}
+.score-bar-wrap{width:100%;height:2px;background:rgba(255,255,255,.06);border-radius:1px;margin-top:1px}
+.score-bar{height:2px;border-radius:1px;transition:width .6s ease,background .4s}
+.score-rank{font-family:var(--mono);font-size:7.5px;color:var(--muted);letter-spacing:.06em}
+
+
+/* Tooltip on hover */
+.score-tooltip{
+  position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);
+  background:#1a202c;border:1px solid #2d3748;border-radius:4px;
+  padding:5px 8px;font-size:10px;color:#e2e8f0;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .15s;z-index:10;
+}
+
+/* Divergence indicator row */
+.divergence-row td{padding:6px 2px 10px 2px}
+.divergence-row td:first-child{padding-left:0}
+.div-cell{margin-right:4px;height:3px;border-radius:1px;background:var(--muted);opacity:.3}
+.div-cell.high{background:#dc2626;opacity:.6}
+.div-cell.med{background:#b45309;opacity:.45}
+
+/* Consensus summary below matrix */
+.consensus{
+  margin-top:14px;padding:16px 18px;
+  background:var(--s1);border:1px solid var(--rule);border-radius:8px;
+  display:flex;align-items:flex-start;gap:14px;
+  animation:fadeup .3s ease .1s both;
+  box-shadow:0 2px 8px rgba(0,0,0,.07);
+}
+.consensus-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+.consensus-body{}
+.consensus-title{font-size:14px;font-weight:700;color:var(--white);margin-bottom:5px;letter-spacing:-.01em}
+.consensus-txt{font-size:12px;color:var(--smoke);line-height:1.7}
+.consensus-sub{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:8px;letter-spacing:.04em}
+
+/* Loading state */
+.matrix-loading{display:flex;flex-direction:column;gap:8px;padding:4px 0}
+.skel-row{display:flex;gap:4px;align-items:center}
+.skel-label{width:180px;height:14px;background:var(--rule);border-radius:3px;flex-shrink:0}
+.skel-cell{height:56px;flex:1;background:var(--rule);border-radius:4px;animation:pulse 1.4s ease-in-out infinite;opacity:.5}
+.skel-cell:nth-child(2){animation-delay:.1s}
+.skel-cell:nth-child(3){animation-delay:.2s}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:.8}}
+
+/* Run bar */
+.runbar{padding:9px 18px;background:var(--s1);border-top:1px solid var(--rule);display:flex;align-items:center;gap:10px;flex-shrink:0;box-shadow:0 -1px 0 var(--rule)}
+.run-btn{padding:7px 22px;background:var(--green);color:#fff;border:none;border-radius:5px;font-family:var(--ui);font-weight:700;font-size:12.5px;cursor:pointer;transition:all .12s;flex-shrink:0;letter-spacing:-.01em}
+.run-btn:hover{background:#15803d}
+.run-btn:active{transform:scale(.98)}
+.run-btn:disabled{opacity:.2;cursor:not-allowed;transform:none}
+.run-stat{font-family:var(--mono);font-size:9.5px;color:var(--mid);flex:1}
+.run-err{font-family:var(--mono);font-size:9.5px;color:var(--red);display:none;flex:1}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="top-left">
+      <div class="agi-mark">
+        <div class="agi-logo">AGI</div>
+        <div class="agi-text">
+          <div class="agi-name">Actual General Intelligence</div>
+          <div class="agi-sub">ARBITER · engine online</div>
+        </div>
+      </div>
+      <div class="sep"></div>
+      <div class="pcn-tag">PCN PARTS Integration</div>
+    </div>
+    <div class="top-right">
+      <div class="live"><span class="live-dot"></span>live</div>
+      <div class="ep">api.arbiter.traut.ai</div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <!-- LEFT BOM -->
+    <div class="bom">
+      <div class="bom-head">
+        <div class="bom-mission">Satellite Attitude Control System</div>
+        <div class="bom-sub">NSS-2024-447 · SPACE FORCE · 284 PARTS · LAUNCH T−14 DAYS</div>
+        <div class="bom-chips">
+          <div class="bchip bchip-p" id="chip-p">● 8 Not Evaluated</div>
+          <div class="bchip bchip-d" id="chip-d" style="display:none"></div>
+        </div>
+      </div>
+      <div class="bom-list" id="bom-list"></div>
+    </div>
+
+    <!-- RIGHT WORK -->
+    <div class="work">
+      <div class="phead" id="phead">
+        <div class="ph-idle"><div class="ph-idle-msg">← Select a part to evaluate</div></div>
+      </div>
+
+      <!-- CONFIG DRAWER -->
+      <div class="config-bar" onclick="toggleConfig()">
+        <div class="config-bar-left">
+          <div class="config-lbl">Assessment Hypotheses &amp; Review Perspectives</div>
+        </div>
+        <div class="config-bar-right">
+          <span id="cfg-summary">3 hypotheses · 4 perspectives</span>
+          <span class="config-chevron open" id="cfg-chevron">▼</span>
+        </div>
+      </div>
+      <div class="config-drawer open" id="config">
+        <div class="config-col">
+          <div class="config-lbl-row">
+            <div class="config-lbl">Assessment Hypotheses</div>
+          </div>
+          <div class="config-body" id="cand-list"></div>
+          <div class="add-row" onclick="addCand();event.stopPropagation()">
+            <div class="add-icon">+</div><span>Add hypothesis</span>
+          </div>
+        </div>
+        <div class="config-col">
+          <div class="config-lbl-row">
+            <div class="config-lbl">Review Perspectives</div>
+          </div>
+          <div class="config-body" id="p-list"></div>
+          <div class="add-row" onclick="addP();event.stopPropagation()">
+            <div class="add-icon">+</div><span>Add review perspective</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MATRIX OUTPUT -->
+      <div class="matrix-wrap" id="matrix-wrap">
+        <div class="matrix-empty">
+          <div class="matrix-empty-msg">SELECT A PART<br>RUN SCORING</div>
+        </div>
+      </div>
+
+      <div class="runbar">
+        <button class="run-btn" id="run-btn" onclick="runScoring()">Compute Arbiter Analysis</button>
+        <div class="run-stat" id="run-stat">Ready</div>
+        <div class="run-err" id="run-err"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const COLS=['#16a34a','#2563eb','#7c3aed','#b45309','#ea580c','#0891b2','#dc2626'];
+const C=i=>COLS[i%COLS.length];
+const sc_=s=>s>=.75?'#15803d':s>=.60?'#92400e':'#b91c1c';
+const scbg_=s=>s>=.75?'rgba(22,163,74,.08)':s>=.60?'rgba(180,83,9,.07)':'rgba(220,38,38,.07)';
+const scbr_=s=>s>=.75?'rgba(22,163,74,.3)':s>=.60?'rgba(180,83,9,.28)':'rgba(220,38,38,.28)';
+
+const BOM=[
+  {lvl:2,pn:'001081-201',desc:'Attitude Control Module',sup:'Phase Four',lot:'Q3Y24-B5678',type:'Product',
+   doc:'Attitude Control Module, Phase Four Systems, part 001081-201, serial 09234-ABX17. Manufacturer Phase Four, El Segundo CA, AS9100D certified facility. Build records complete, acceptance test report ATR-2024-0847 signed by QE. No country of origin concerns. Prior delivery: 3 units, zero NCRs.'},
+  {lvl:3,pn:'001081-201',desc:'Reaction Wheel Assembly',sup:'McMaster-Carr',lot:'24Q73-L6781',type:'BTP',
+   doc:'Reaction Wheel Assembly, lot 24Q73-L6781. OEM Rockwell Collins. CoC attached, authorized reseller confirmed. 440C stainless bearing, domestic origin. Spin balance within 0.1 g·cm, ABMA grade 10. No open NCRs.'},
+  {lvl:4,pn:'001283-201',desc:'SmCo Magnet Array N52',sup:'⚠ Pending Review',lot:'REM-2024-447',type:'COTS',
+   doc:'SmCo rare earth magnet array Grade N52, lot REM-2024-447. Claimed manufacturer: Magnequench, Anderson IN. AS9100D cert #MQ-8821. Flux 14,820 Gauss. HOWEVER: shipping origin is Shenzhen consolidation hub — not Indiana. Invoice shows intermediary: Shenzhen Rare Earth Trading Co. NDAA Section 848 waiver: NOT FILED. Country of origin for neodymium/samarium: undisclosed. Price 35% below market.'},
+  {lvl:5,pn:'001297-201',desc:'Power Unit 4.2V',sup:'RJ Machine',lot:'L5678-Q3241',type:'DataManual',
+   doc:'Power unit 4.2V, RJ Machine Inc. Custom wound transformer, domestic manufacture. Output 4.21V ±0.02V, ripple <10mV, 500 thermal cycles completed. Full material traceability on file. ITAR: EAR99.'},
+  {lvl:6,pn:'001283-001',desc:'Exoskeleton Frame Max-1',sup:'ZYCI CNC',lot:'G35YT-C5472',type:'Test',
+   doc:'Structural frame, ZYCI CNC Machining. 7075-T651 aluminum, Alcoa domestic mill cert. Drawing Rev C. FAIR-2024-0032 on file. Alodine 1200. No open NCRs. ITAR: EAR99.'},
+  {lvl:6,pn:'135392',desc:'Threadlocker',sup:'Uline',lot:'R2513-C4549',type:'COTS-F',
+   doc:'Loctite 243 medium strength, Uline. SDS on file. Shelf life expires 2026-04-01, within window. Standard COTS. No NDAA concerns. 12 prior missions, zero anomalies.'},
+  {lvl:7,pn:'Scotchcast280',desc:'Electrical Potting Resin',sup:'3M',lot:'3M-E3821',type:'COTS-C',
+   doc:'Scotchcast 280, 3M direct. UL recognized, MIL-I-16923. Manufacturer CoC. Cure records from approved facility. Domestic manufacture confirmed. No supply chain concerns.'},
+  {lvl:7,pn:'664290L064',desc:'Blue Toroidal Core',sup:'⚠ Unknown',lot:'—',type:'BTP',
+   doc:'Toroidal ferrite core, claimed Magnetics Inc P-type. Supplier: secondary market reseller, no OEM authorization. No lot traceability. Test report is a photocopy — signature unverifiable. Price 70% below catalog. Origin unknown. No prior history with this supplier. No CoC from original manufacturer.'},
+];
+
+let candidates=[
+  'Authentic compliant component: complete chain-of-custody, verified supplier authorization, domestic or disclosed origin, all regulatory requirements satisfied.',
+  'Documentation anomaly requiring review: credentials appear credible but one or more fields need verification before flight qualification.',
+  'High-risk non-compliant: critical documentation gaps, unverified supplier, pricing anomalies, suspected country-of-origin violation, or NDAA compliance failure.'
+];
+let perspectives=[
+  {id:1,name:'NDAA compliance officer assessing country-of-origin restrictions and Section 848 rare earth waiver requirements',color:0,on:true},
+  {id:2,name:'Space Force supply chain risk manager evaluating flight qualification and mission assurance documentation',color:1,on:true},
+  {id:3,name:'Counterintelligence analyst assessing adversary infiltration risk in defense-critical components',color:2,on:true},
+  {id:4,name:'Contracting officer reviewing pricing anomalies, supplier authorization, and documentation completeness',color:3,on:true},
+];
+
+let sel=null,scored={},np=20,configOpen=true;
+
+/* ── CONFIG COLLAPSE ── */
+function updateConfigSummary(){
+  const s=document.getElementById('cfg-summary');
+  if(s) s.textContent=`${candidates.filter(c=>c.trim()).length} hypotheses · ${perspectives.filter(p=>p.on).length} perspectives`;
+}
+function toggleConfig(){
+  configOpen=!configOpen;
+  const c=document.getElementById('config');
+  const ch=document.getElementById('cfg-chevron');
+  if(configOpen){c.classList.add('open');ch.classList.add('open');}
+  else{c.classList.remove('open');ch.classList.remove('open');}
+}
+function collapseConfig(){
+  if(!configOpen)return;
+  configOpen=false;
+  const c=document.getElementById('config');
+  const ch=document.getElementById('cfg-chevron');
+  c.classList.remove('open');
+  if(ch)ch.classList.remove('open');
+  updateConfigSummary();
+}
+
+/* ── BOM ── */
+function renderBOM(){
+  const cnames=candidates.map(c=>c.trim().split(' ')[0].slice(0,8)||'?');
+  document.getElementById('bom-list').innerHTML=BOM.map((row,i)=>{
+    const s=scored[i];
+    let matrixHtml='';
+    if(s && s.results){
+      // Distilled read: mean of per-perspective top scores, divergence = range of top scores
+      const topScores=s.results.map(r=>Math.max(...r.scores));
+      const meanScore=topScores.reduce((a,b)=>a+b,0)/topScores.length;
+      const divergence=Math.max(...topScores)-Math.min(...topScores);
+      const divLabel=divergence>.15?'High divergence':divergence>.07?'Moderate divergence':'Aligned';
+      const divColor=divergence>.15?'#b91c1c':divergence>.07?'#92400e':'#15803d';
+      const scoreColor=sc_(meanScore);
+      matrixHtml=`<div class="brow-distilled">
+        <div class="brow-dist-score" style="color:${scoreColor}">${meanScore.toFixed(3)}</div>
+        <div class="brow-dist-div" style="color:${divColor}">${divLabel}</div>
+      </div>`;
+    }
+    return`<div class="brow${sel===i?' sel':''}" onclick="selPart(${i})">
+      <div class="brow-r1">
+        <span class="b-lvl">L${row.lvl}</span>
+        <span class="b-desc">${row.desc}</span>
+      </div>
+      <div class="brow-r2">
+        <span class="b-pn">${row.pn}</span>
+        <span class="b-sup">${row.sup}</span>
+        <span class="b-type">${row.type}</span>
+      </div>
+      ${matrixHtml}
+    </div>`;
+  }).join('');
+  const n=Object.keys(scored).length;
+  document.getElementById('chip-p').textContent=`● ${BOM.length-n} Not Evaluated`;
+  if(n>0){const d=document.getElementById('chip-d');d.style.display='';d.textContent=`● ${n} Scored`;}
+}
+
+function selPart(i){
+  sel=i;renderBOM();renderPHead();
+  renderCands(null);
+  if(scored[i]){
+    renderMatrix(scored[i].results);
+    collapseConfig();
+  } else {
+    document.getElementById('matrix-wrap').innerHTML='<div class="matrix-empty"><div class="matrix-empty-msg">PRESS RUN SCORING</div></div>';
+    document.getElementById('run-stat').textContent='Ready';
+  }
+}
+
+function renderPHead(){
+  if(sel===null)return;
+  const r=BOM[sel];
+  document.getElementById('phead').innerHTML=`
+    <div class="ph-pn">${r.pn}</div>
+    <div class="ph-name">${r.desc}</div>
+    <div class="ph-meta">
+      <div class="phm">Supplier <b>${r.sup}</b></div>
+      <div class="phm">Lot <b>${r.lot}</b></div>
+      <div class="phm">Type <b>${r.type}</b></div>
+      <div class="phm">BOM Level <b>${r.lvl}</b></div>
+    </div>
+    <div class="doc-wrap">
+      <div class="doc-lbl">Supplier Documentation</div>
+      <div class="doc-txt">${r.doc}</div>
+    </div>`;
+}
+
+/* ── CANDIDATES ── */
+function renderCands(){
+  document.getElementById('cand-list').innerHTML=candidates.map((c,i)=>`
+    <div class="cand">
+      <div class="cand-i">${i+1}</div>
+      <div class="cand-body">
+        <div class="cand-txt" contenteditable="true" spellcheck="false"
+             oninput="candidates[${i}]=this.textContent"
+             onblur="candidates[${i}]=this.textContent.trim()">${c}</div>
+      </div>
+      <button class="cand-x" onclick="delCand(${i})">×</button>
+    </div>`).join('');
+}
+function addCand(){
+  const i=candidates.length;candidates.push('');
+  const wrap=document.getElementById('cand-list');
+  const div=document.createElement('div');div.className='cand';
+  div.innerHTML=`<div class="cand-i">${i+1}</div><div class="cand-body"><div class="cand-txt" contenteditable="true" spellcheck="false" oninput="candidates[${i}]=this.textContent" onblur="candidates[${i}]=this.textContent.trim()"></div></div><button class="cand-x" onclick="delCand(${i})">×</button>`;
+  wrap.appendChild(div);setTimeout(()=>div.querySelector('.cand-txt').focus(),30);
+}
+function delCand(i){if(candidates.length<=1)return;candidates.splice(i,1);renderCands();}
+
+/* ── PERSPECTIVES ── */
+function renderPs(){
+  document.getElementById('p-list').innerHTML=perspectives.map(p=>`
+    <div class="prow">
+      <div class="pchk${p.on?' on':''}" onclick="togP(${p.id})"></div>
+      <div class="pdot" style="background:${C(p.color)}"></div>
+      <div class="ptxt" contenteditable="true" spellcheck="false"
+           oninput="saveP(${p.id},this.textContent)"
+           onblur="saveP(${p.id},this.textContent.trim())">${p.name}</div>
+      <button class="px" onclick="delP(${p.id})">×</button>
+    </div>`).join('');
+}
+function togP(id){const p=perspectives.find(x=>x.id===id);if(p){p.on=!p.on;renderPs();}}
+function saveP(id,t){const p=perspectives.find(x=>x.id===id);if(p&&t)p.name=t;}
+function delP(id){if(perspectives.length<=1)return;perspectives=perspectives.filter(x=>x.id!==id);renderPs();}
+function addP(){
+  const p={id:++np,name:'',color:perspectives.length%COLS.length,on:true};perspectives.push(p);
+  const wrap=document.getElementById('p-list');
+  const div=document.createElement('div');div.className='prow';
+  div.innerHTML=`<div class="pchk on" onclick="togP(${p.id})"></div><div class="pdot" style="background:${C(p.color)}"></div><div class="ptxt" contenteditable="true" spellcheck="false" oninput="saveP(${p.id},this.textContent)" onblur="saveP(${p.id},this.textContent.trim())"></div><button class="px" onclick="delP(${p.id})">×</button>`;
+  wrap.appendChild(div);setTimeout(()=>div.querySelector('.ptxt').focus(),30);
+}
+
+/* ── DIVERGENCE MATRIX ── */
+function renderMatrix(results){
+  const wrap=document.getElementById('matrix-wrap');
+  const cands=candidates.filter(c=>c.trim());
+  const cshort=cands.map(c=>c.trim().split(' ').slice(0,4).join(' '));
+
+  // Build table
+  // Column headers
+  const thead=`<thead class="matrix-thead"><tr>
+    <th></th>
+    ${cands.map((c,ci)=>`<th>
+      <div class="cand-header">
+        <div class="cand-header-num">Hypothesis ${ci+1}</div>
+        <div class="cand-header-txt">${cshort[ci]}${c.length>cshort[ci].length?'…':''}</div>
+      </div>
+    </th>`).join('')}
+  </tr></thead>`;
+
+  // Data rows — one per perspective
+  const tbodyRows=results.map(r=>{
+    const cells=r.scores.map((s,ci)=>{
+      const bg=`rgba(0,0,0,${0.02+s*.06})`;
+      return`<td class="score-cell">
+        <div class="score-block" style="background:${bg};border-color:rgba(0,0,0,.07)">
+          <div class="score-val" style="color:${sc_(s)}">${s.toFixed(3)}</div>
+          <div class="score-bar-wrap"><div class="score-bar" style="width:${Math.round(s*100)}%;background:${sc_(s)}"></div></div>
+          <div class="score-tooltip">${cshort[ci]}…</div>
+        </div>
+      </td>`;
+    }).join('');
+    return`<tr class="prow-data">
+      <td class="p-label-cell">
+        <div class="p-label-inner">
+          <div class="p-dot" style="background:${C(r.persp.color)}"></div>
+          <div class="p-name">${r.persp.name}</div>
+        </div>
+      </td>
+      ${cells}
+    </tr>`;
+  }).join('');
+
+  // Divergence row: for each candidate column, how much do perspectives disagree?
+  const divCells=cands.map((c,ci)=>{
+    const scores=results.map(r=>r.scores[ci]);
+    const range=Math.max(...scores)-Math.min(...scores);
+    const cls=range>.15?'high':range>.08?'med':'';
+    return`<td class="score-cell"><div class="div-cell ${cls}" style="width:calc(100% - 4px)"></div></td>`;
+  }).join('');
+  const divRow=`<tr class="divergence-row">
+    <td style="padding:6px 0 10px"><span style="font-family:var(--mono);font-size:8px;color:var(--mid);letter-spacing:.1em">PERSPECTIVE DIVERGENCE</span></td>
+    ${divCells}
+  </tr>`;
+
+  // Consensus summary
+  const winners=results.map(r=>{
+    const maxS=Math.max(...r.scores);
+    return r.scores.indexOf(maxS);
+  });
+  const tally=candidates.map((_,i)=>winners.filter(w=>w===i).length);
+  const topIdx=tally.indexOf(Math.max(...tally));
+  const agreement=tally[topIdx];
+  const split=tally.filter(t=>t>0).length>1;
+  const topCand=cands[topIdx]||'';
+  const topShort=topCand.split(' ').slice(0,6).join(' ');
+  const splitDetails=tally.map((t,i)=>t>0?`${t} → ${cands[i].split(' ')[0]}`:null).filter(Boolean).join(', ');
+
+  let consensusIcon='';let consensusTitle='';let consensusTxt='';let consensusSub='';
+  if(!split){
+    consensusIcon='●';consensusTitle=`Coherence signal — aligned`;
+    consensusTxt=`All ${agreement} review perspectives return highest coherence against the same hypothesis. Geometry is consistent across lenses.`;
+    consensusSub=`${results.length} PERSPECTIVES SCORED · ZERO DIVERGENCE`;
+  } else if(agreement>=results.length*.75){
+    consensusIcon='◐';consensusTitle=`Coherence signal — partial divergence`;
+    consensusTxt=`${agreement} of ${results.length} review perspectives cluster on the same hypothesis. ${results.length-agreement} diverge. Examine score rows to locate the split.`;
+    consensusSub=`${results.length} PERSPECTIVES SCORED · PARTIAL DIVERGENCE DETECTED`;
+  } else {
+    consensusIcon='◑';consensusTitle=`Coherence signal — divergent`;
+    consensusTxt=`Review perspectives do not cluster on a single hypothesis. Different lenses are returning high coherence against different hypotheses. The geometry is split — examine which perspective diverges and why.`;
+    consensusSub=`${results.length} PERSPECTIVES SCORED · SIGNIFICANT DIVERGENCE`;
+  }
+  const ccolor=!split?'var(--green)':agreement>=results.length*.75?'var(--amber)':'var(--red)';
+
+  const consensus=`<div class="consensus">
+    <div class="consensus-icon" style="color:${ccolor}">${consensusIcon}</div>
+    <div class="consensus-body">
+      <div class="consensus-title" style="color:${ccolor}">${consensusTitle}</div>
+      <div class="consensus-txt">${consensusTxt}</div>
+      <div class="consensus-sub">${consensusSub}</div>
+    </div>
+  </div>`;
+
+  wrap.innerHTML=`<table class="matrix">${thead}<tbody>${tbodyRows}${divRow}</tbody></table>${consensus}`;
+}
+
+/* ── RUN ── */
+async function runScoring(){
+  if(sel===null)return;
+  const row=BOM[sel];
+  const active=perspectives.filter(p=>p.on&&p.name.trim());
+  const cands=candidates.filter(c=>c.trim());
+  if(!active.length||!cands.length)return;
+
+  const btn=document.getElementById('run-btn');
+  const stat=document.getElementById('run-stat');
+  const err=document.getElementById('run-err');
+  err.style.display='none';
+  btn.disabled=true;btn.textContent='Computing...';
+
+  // Show loading skeleton
+  document.getElementById('matrix-wrap').innerHTML=`<div class="matrix-loading">
+    ${active.map((_,i)=>`<div class="skel-row" style="animation-delay:${i*.05}s">
+      <div class="skel-label"></div>
+      ${cands.map(()=>`<div class="skel-cell"></div>`).join('')}
+    </div>`).join('')}
+  </div>`;
+
+  const t0=Date.now();const results=[];
+  try{
+    for(let i=0;i<active.length;i++){
+      const p=active[i];
+      stat.textContent=`${i+1} / ${active.length} · ${p.name.split(' ').slice(0,3).join(' ')}…`;
+      const res=await fetch('https://api.arbiter.traut.ai/public/compare',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          query:`As a ${p.name}. Evaluate this supplier documentation for a flight-critical space hardware component: ${row.doc}`,
+          candidates:cands,top_k:cands.length
+        })
+      });
+      if(!res.ok)throw new Error(`HTTP ${res.status}`);
+      const json=await res.json();
+      const map={};(json.top||[]).forEach(r=>{map[r.text]=r.score;});
+      const sc=cands.map(c=>map[c]||0);
+      results.push({persp:p,scores:sc});
+      // Partial render after each perspective
+      renderMatrix(results);
+    }
+    scored[sel]={results};
+    renderBOM();
+    collapseConfig();updateConfigSummary();
+    const ms=Date.now()-t0;
+    // Determine overall verdict for status bar
+    const allWinners=results.map(r=>r.scores.indexOf(Math.max(...r.scores)));
+    const hasFlag=allWinners.some(w=>w===2);
+    const hasReview=allWinners.some(w=>w===1);
+    stat.textContent=`${hasFlag?'✗ Flag':'hasReview'?'⚠ Review':'✓ Clear'} · ${ms}ms`;
+    stat.textContent=`${results.length} review perspectives · ${ms}ms · api.arbiter.traut.ai`;
+  }catch(e){
+    err.textContent=e.message;err.style.display='block';stat.textContent='';
+  }
+  btn.disabled=false;btn.textContent='Compute Arbiter Analysis';
+}
+
+renderBOM();renderCands();renderPs();
+</script>
+</body>
+</html>
